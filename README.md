@@ -45,7 +45,7 @@ python spass.py
 ```
 ## Roadmap (v2+)
 - [ ] Pattern detection with `re` for repeated characters (`aaaa`), sequences (`1234`), and keyboard walks (`qwerty`)
-- [ ] Guarantee at least one character from each category in generated passwords
+- [X] Guarantee at least one character from each category in generated passwords
 - [ ] Common password wordlist checking
 
 ## License
