@@ -41,7 +41,6 @@ if generate == 1:
         j=secrets.choice(p)
         chrs.append(secrets.choice(j))
         p.remove(j)
-    p=[su,sl,sd,sp]
     for i in range (12):
         chrs.append(secrets.choice(su+sl+sd+sp))
     secrets.SystemRandom().shuffle(chrs)
