@@ -4,7 +4,6 @@ import secrets
 import math
 
 #loop to create or generate password check if correct choice
-
 while True:
     try:
         generate = int(input("1-generate password \n 2-create your own :"))
@@ -16,6 +15,7 @@ while True:
         print("please enter a valid no.(1,2)")
 
 #pool of available characters
+
 su=string.ascii_uppercase
 sl=string.ascii_lowercase
 sd=string.digits 
@@ -32,6 +32,21 @@ def entropy(e):
         print("password strength is(",round(e,2),"):strong")
     else:
         print("password strength is(",round(e,2),"):very strong")
+
+
+c_lines=set()
+#file containing 100k most common passwords
+try:
+    with open ("100k-most-used-passwords-NCSC.txt","r",encoding="utf-8") as f:
+        for i in f:
+            c_lines.add(i.strip().lower())
+except FileNotFoundError:
+    print("the common password file is not found")
+
+#check if common
+def check(password):
+    if password.lower() in c_lines:
+        return True
 
 #generate or create
 if generate == 1:
@@ -70,6 +85,9 @@ elif generate == 2:
         print("it should be at least 10 chr long")
     elif 0 in d.values() :
         print("add all necessary chr !!!")
+    
+    elif check(password):
+        print("its a common password")
     else:
         e=len(password)*math.log2(94)
         entropy(e)
