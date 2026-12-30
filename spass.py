@@ -2,6 +2,7 @@
 import string
 import secrets
 import math
+import re
 
 #loop to create or generate password check if correct choice
 while True:
@@ -47,6 +48,24 @@ except FileNotFoundError:
 def check(password):
     if password.lower() in c_lines:
         return True
+    
+#check if repeated chr occur 
+def warn(password):
+    match = re.search(r"(.)\1{2,}",password)
+    if match:
+        print("warning ! : the password has repeated pattern of :",match.group())
+        return True
+
+#check sequence
+def sequence(password):
+    k=4
+    l=[sl,sd,"qwertyuiop","asdfghjkl","zxcvbnm"]
+    for i in range(len(password)-k+1):
+        c=password[i:k+i]
+        for j in l:
+            if c.lower() in j or c.lower() in j[::-1]:
+                print("warning ! : the password has common sequence of :",c)
+                return True    
 
 #generate or create
 if generate == 1:
@@ -89,5 +108,17 @@ elif generate == 2:
     elif check(password):
         print("its a common password")
     else:
-        e=len(password)*math.log2(94)
-        entropy(e)
+        is_warn=warn(password)
+        is_sequence=sequence(password)
+        if is_warn and is_sequence:
+            e=len(password)*math.log2(94)-15
+            entropy(e)
+        elif is_warn:
+            e=len(password)*math.log2(94)-7
+            entropy(e)
+        elif is_sequence:
+            e=len(password)*math.log2(94)-7
+            entropy(e)
+        else:
+            e=len(password)*math.log2(94)
+            entropy(e)
